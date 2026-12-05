@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WoopBooth</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="booth.js"></script>
+</head>
+<body>
+  <header><span class="mark">Woop<span>Booth</span></span><button id="leave" type="button" hidden>Quitter l’événement</button></header>
+  <main>
+    <section id="setup">
+      <h1>Préparer un événement</h1>
+      <div class="event-picker">
+        <label>Événements enregistrés<select id="events" disabled><option value="">Nouvel événement</option></select></label>
+        <button id="new-event" type="button" disabled>Nouvel événement</button>
+      </div>
+      <div class="workspace">
+        <form id="settings">
+          <label>Nom de l’événement<input id="name" name="name" required maxlength="100" value="Mon événement"></label>
+          <label>Appareil<select id="source"><option value="demo">Simulation</option><option value="webcam">Webcam</option></select></label>
+          <label>Disposition du montage<select id="poses"><option value="1">Une photo</option><option value="2" selected>Deux photos côte à côte</option><option value="3">Trois photos</option></select></label>
+          <fieldset>
+            <legend>Réglages de capture</legend>
+            <label>Avant la première photo (s)<input id="first-delay" type="number" min="0" max="60" required value="3"></label>
+            <label>Entre les photos (s)<input id="next-delay" type="number" min="0" max="60" required value="3"></label>
+            <label>Aperçu après chaque photo (s)<input id="review-delay" type="number" min="0" max="30" required value="0"></label>
+          </fieldset>
+          <label>Cadre PNG transparent<input type="file" id="template" accept="image/png"></label>
+          <button type="button" id="clear" hidden>Retirer le cadre</button>
+          <button type="submit" id="save-event" hidden>Enregistrer les réglages</button>
+          <button type="submit" class="primary">Lancer l’événement</button>
+          <output id="saved" aria-live="polite"></output>
+        </form>
+        <div><h2>Aperçu du montage</h2><canvas id="preview" width="1800" height="1200"></canvas><p class="note">10 × 15 cm · paysage</p></div>
+      </div>
+      <h2>Sessions enregistrées</h2>
+      <div id="history"></div>
+    </section>
+    <section id="event" hidden>
+      <h1 id="event-title"></h1>
+      <div class="stage">
+        <video id="video" muted playsinline hidden></video>
+        <canvas id="demo" width="1200" height="800" aria-label="Vue simulée"></canvas>
+        <canvas id="review" width="1200" height="800" aria-label="Photo capturée" hidden></canvas>
+        <span id="counter" role="status"></span>
+      </div>
+      <button id="start" type="button" class="primary">Démarrer les photos</button>
+    </section>
+    <section id="result" hidden>
+      <h1>Votre montage est prêt</h1>
+      <img id="photo" alt="Montage de la session">
+      <div class="actions">
+        <button id="print" type="button" class="primary">Imprimer</button>
+        <a id="download" download="woopbooth.jpg">Télécharger le montage</a>
+        <div id="originals"></div>
+        <button id="again" type="button">Nouvelle session</button>
+      </div>
+    </section>
+    <p id="message" role="alert"></p>
+  </main>
+</body>
+</html>
